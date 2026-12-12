@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ENCRIPTED — WINTER 2026 | THE WINTER EDIT</title>
+    <meta
+      name="description"
+      content="ENCRIPTED — Premium contemporary winter fashion for men, women, and kids. Fashion That Moves With You."
+    />
+    <script>
+      (function () {
+        try {
+          var isAdmin = window.location.pathname.indexOf('/admin') === 0;
+          var root = document.documentElement;
+          root.dataset.surface = isAdmin ? 'admin' : 'storefront';
+          var raw = localStorage.getItem('encripted_storefront_theme_v1');
+          if (raw) {
+            var payload = JSON.parse(raw);
+            if (payload && payload.vars) {
+              Object.keys(payload.vars).forEach(function (k) {
+                root.style.setProperty(k, payload.vars[k]);
+              });
+              if (payload.id) root.dataset.themeId = payload.id;
+              if (payload.mode) root.dataset.themeMode = payload.mode;
+              if (payload.btnStyle) root.dataset.btnStyle = payload.btnStyle;
+              if (payload.cardStyle) root.dataset.cardStyle = payload.cardStyle;
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Core default storefront fonts (loaded immediately for zero-jank first paint) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Secondary Theme Customizer fonts (loaded asynchronously without blocking initial render) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400&family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400&family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

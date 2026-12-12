@@ -1,0 +1,158 @@
+/* ==========================================================================
+   PRIVATE CLIENT AUTHENTICATION STYLES
+   Scoped strictly to authentication containers (.auth-theme-scope) so non-auth
+   storefront pages, navbar, mega menu, product pages, search, and cart remain
+   completely untouched.
+   ========================================================================== */
+
+.auth-theme-scope {
+  font-family: var(--font-body, "Inter", -apple-system, BlinkMacSystemFont, sans-serif);
+  color: var(--auth-text);
+  letter-spacing: var(--letter-spacing, 0em);
+}
+
+.auth-theme-scope .auth-serif {
+  font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  font-weight: var(--font-heading-weight, 400);
+}
+
+.auth-surface {
+  background-color: var(--auth-surface);
+  color: var(--auth-text);
+  border: max(1px, var(--border-width, 1px)) solid var(--auth-border);
+  border-radius: var(--radius-card, 0px);
+  box-shadow: var(--auth-shadow);
+}
+
+.auth-input {
+  width: 100%;
+  background-color: var(--auth-input-bg);
+  color: var(--auth-text);
+  border: max(1px, var(--border-width, 1px)) solid var(--auth-border);
+  border-radius: var(--radius-input, 0px);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-input::placeholder {
+  color: var(--auth-muted);
+  opacity: 0.72;
+}
+
+.auth-input:hover:not(:disabled) {
+  border-color: var(--auth-accent);
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: var(--auth-primary);
+  box-shadow: 0 0 0 1px var(--auth-primary);
+}
+
+.auth-input[aria-invalid="true"] {
+  border-color: var(--auth-error);
+}
+
+.auth-input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 1px var(--auth-error);
+}
+
+.auth-btn-primary {
+  background-color: var(--auth-btn-bg);
+  color: var(--auth-btn-text);
+  border: max(1px, var(--border-width, 1px)) solid var(--auth-btn-bg);
+  border-radius: var(--radius-button, 0px);
+  transition: background-color 0.22s ease, opacity 0.22s ease, transform 0.2s ease, border-color 0.22s ease;
+}
+
+.auth-btn-primary:hover:not(:disabled) {
+  background-color: var(--auth-btn-hover);
+  border-color: var(--auth-btn-hover);
+}
+
+.auth-btn-primary:focus-visible {
+  outline: 2px solid var(--auth-primary);
+  outline-offset: 2px;
+}
+
+.auth-btn-primary:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.auth-btn-secondary {
+  background-color: transparent;
+  color: var(--auth-heading);
+  border: max(1px, var(--border-width, 1px)) solid var(--auth-border);
+  border-radius: var(--radius-button, 0px);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.auth-btn-secondary:hover:not(:disabled) {
+  border-color: var(--auth-primary);
+  background-color: var(--auth-surface-subtle);
+}
+
+.auth-btn-secondary:focus-visible {
+  outline: 2px solid var(--auth-primary);
+  outline-offset: 2px;
+}
+
+.auth-btn-secondary:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.auth-link {
+  color: var(--auth-heading);
+  position: relative;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.auth-link:hover {
+  opacity: 0.72;
+}
+
+.auth-link:focus-visible {
+  outline: 1px solid var(--auth-primary);
+  outline-offset: 3px;
+}
+
+.auth-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--auth-border);
+  border-radius: var(--radius-input, 0px);
+  background-color: var(--auth-input-bg);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+  flex-shrink: 0;
+}
+
+.auth-checkbox::before {
+  content: "";
+  width: 8px;
+  height: 5px;
+  border-left: 1.7px solid var(--auth-btn-text);
+  border-bottom: 1.7px solid var(--auth-btn-text);
+  transform: rotate(-45deg) scale(0);
+  margin-top: -1px;
+  transition: transform 0.15s ease;
+}
+
+.auth-checkbox:checked {
+  background-color: var(--auth-btn-bg);
+  border-color: var(--auth-btn-bg);
+}
+
+.auth-checkbox:checked::before {
+  transform: rotate(-45deg) scale(1);
+}
+
+.auth-checkbox:focus-visible {
+  outline: 2px solid var(--auth-primary);
+  outline-offset: 2px;
+}
