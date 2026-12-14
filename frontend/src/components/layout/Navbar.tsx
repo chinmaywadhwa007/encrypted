@@ -131,14 +131,14 @@ export const Navbar: React.FC = () => {
           }`}
         />
 
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-16 lg:h-[68px] grid grid-cols-3 items-center">
+        <div className="max-w-[1440px] mx-auto px-3.5 sm:px-8 lg:px-12 h-16 lg:h-[68px] flex items-center justify-between gap-2 lg:grid lg:grid-cols-3">
           {/* Left: Desktop Categories Wrapped Inside Bottom-Anchored Gliding Curved Tab */}
-          <div className="flex items-end h-full">
+          <div className="flex items-center lg:items-end h-full shrink-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="lg:hidden self-center p-2 -ml-2 hover:opacity-65 transition-opacity cursor-pointer"
+              className="lg:hidden p-1.5 -ml-1.5 inline-flex items-center justify-center hover:opacity-65 transition-opacity cursor-pointer"
             >
               <Menu className="w-5 h-5" strokeWidth={1.5} />
             </button>
@@ -251,19 +251,19 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Center: Bold Brand Wordmark */}
-          <div className="flex justify-center">
+          <div className="flex justify-center min-w-0">
             <Link
               to="/"
               onClick={() => setHoveredSlug(null)}
               style={{ color: 'var(--color-nav-text)' }}
-              className="text-[20px] sm:text-[24px] lg:text-[27px] font-extrabold tracking-[0.28em] hover:opacity-80 transition-opacity select-none pl-[0.28em]"
+              className="text-[15px] tracking-[0.2em] pl-[0.2em] sm:text-[22px] sm:tracking-[0.26em] sm:pl-[0.26em] lg:text-[27px] lg:tracking-[0.28em] lg:pl-[0.28em] font-extrabold hover:opacity-80 transition-opacity select-none whitespace-nowrap"
             >
               {state.settings.logoText || 'ENCRIPTED'}
             </Link>
           </div>
 
           {/* Right: Sliding Theme Capsule + Utility Icons */}
-          <div className="flex items-center justify-end gap-2 sm:gap-4.5">
+          <div className="flex items-center justify-end gap-1 sm:gap-4 shrink-0">
             <button
               type="button"
               role="switch"
@@ -277,49 +277,53 @@ export const Navbar: React.FC = () => {
                   : 'color-mix(in srgb, var(--color-primary) 9%, var(--color-surface))',
                 borderColor: 'var(--color-border)',
               }}
-              className="relative w-[52px] h-[26px] rounded-full p-[2px] border box-border inline-flex items-center shrink-0 transition-colors duration-300 cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-2"
+              className="relative overflow-hidden w-[42px] h-[22px] sm:w-[52px] sm:h-[26px] rounded-full p-[2px] border box-border inline-flex items-center shrink-0 transition-colors duration-300 cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-2"
             >
-              {/* Static track cues */}
-              <span
-                aria-hidden="true"
-                style={{ color: 'var(--color-nav-text)' }}
-                className="pointer-events-none absolute inset-x-[6px] flex items-center justify-between opacity-45"
-              >
-                <Sun className="w-2.5 h-2.5" strokeWidth={1.7} />
-                <Moon className="w-2.5 h-2.5" strokeWidth={1.7} />
-              </span>
-
-              {/* Gliding spring thumb with subtle warm luminescence */}
-              <motion.span
-                aria-hidden="true"
-                initial={false}
-                animate={{
-                  x: isDarkMode ? 26 : 0,
-                  boxShadow: isDarkMode
-                    ? '0 0 12px rgba(201, 123, 92, 0.55)'
-                    : '0 0 8px rgba(185, 107, 77, 0.35)',
-                }}
-                transition={{ type: 'spring', stiffness: 240, damping: 28, mass: 0.9 }}
-                style={{
-                  backgroundColor: 'var(--color-primary)',
-                  color: 'var(--color-btn-text)',
-                }}
-                className="relative z-10 w-[20px] h-[20px] rounded-full flex items-center justify-center"
-              >
-                <motion.span
-                  key={isDarkMode ? 'thumb-moon' : 'thumb-sun'}
-                  initial={{ scale: 0.72, opacity: 0.5 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.2 }}
-                  className="inline-flex items-center justify-center"
+              {/* Inner padded track guarantees thumb stays strictly inside capsule bounds */}
+              <span className="relative block w-full h-full">
+                {/* Static track cues */}
+                <span
+                  aria-hidden="true"
+                  style={{ color: 'var(--color-nav-text)' }}
+                  className="pointer-events-none absolute inset-y-0 inset-x-[3px] sm:inset-x-[4px] flex items-center justify-between opacity-45"
                 >
-                  {isDarkMode ? (
-                    <Moon className="w-3 h-3" strokeWidth={1.8} />
-                  ) : (
-                    <Sun className="w-3 h-3" strokeWidth={1.8} />
-                  )}
+                  <Sun className="w-2 h-2 sm:w-2.5 sm:h-2.5" strokeWidth={1.7} />
+                  <Moon className="w-2 h-2 sm:w-2.5 sm:h-2.5" strokeWidth={1.7} />
+                </span>
+
+                {/* Gliding thumb locked to 0%..100% track span */}
+                <motion.span
+                  aria-hidden="true"
+                  initial={false}
+                  animate={{
+                    left: isDarkMode ? '100%' : '0%',
+                    x: isDarkMode ? '-100%' : '0%',
+                    boxShadow: isDarkMode
+                      ? '0 0 10px rgba(201, 123, 92, 0.52)'
+                      : '0 0 7px rgba(185, 107, 77, 0.32)',
+                  }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 28, mass: 0.9 }}
+                  style={{
+                    backgroundColor: 'var(--color-primary)',
+                    color: 'var(--color-btn-text)',
+                  }}
+                  className="absolute top-0 bottom-0 z-10 w-[16px] h-[16px] sm:w-[20px] sm:h-[20px] rounded-full flex items-center justify-center"
+                >
+                  <motion.span
+                    key={isDarkMode ? 'thumb-moon' : 'thumb-sun'}
+                    initial={{ scale: 0.72, opacity: 0.5 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.2 }}
+                    className="inline-flex items-center justify-center"
+                  >
+                    {isDarkMode ? (
+                      <Moon className="w-2.5 h-2.5 sm:w-3 sm:h-3" strokeWidth={1.8} />
+                    ) : (
+                      <Sun className="w-2.5 h-2.5 sm:w-3 sm:h-3" strokeWidth={1.8} />
+                    )}
+                  </motion.span>
                 </motion.span>
-              </motion.span>
+              </span>
             </button>
 
             <button
@@ -328,7 +332,7 @@ export const Navbar: React.FC = () => {
               aria-label="Search collection"
               className="p-1.5 inline-flex items-center justify-center hover:opacity-60 transition-opacity cursor-pointer"
             >
-              <Search className="w-[18px] h-[18px]" strokeWidth={1.6} />
+              <Search className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" strokeWidth={1.6} />
             </button>
 
             <NavbarAccountDropdown />

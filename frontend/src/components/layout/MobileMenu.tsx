@@ -318,24 +318,29 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
                       : 'color-mix(in srgb, var(--color-primary) 9%, var(--color-surface))',
                     borderColor: 'var(--color-border)',
                   }}
-                  className="relative w-[46px] h-[24px] rounded-full p-[2px] border box-border inline-flex items-center shrink-0"
+                  className="relative overflow-hidden w-[46px] h-[24px] rounded-full p-[2px] border box-border inline-flex items-center shrink-0"
                 >
-                  <motion.span
-                    initial={false}
-                    animate={{ x: isDarkMode ? 22 : 0 }}
-                    transition={{ type: 'spring', stiffness: 240, damping: 28, mass: 0.9 }}
-                    style={{
-                      backgroundColor: 'var(--color-primary)',
-                      color: 'var(--color-btn-text)',
-                    }}
-                    className="w-[18px] h-[18px] rounded-full flex items-center justify-center"
-                  >
-                    {isDarkMode ? (
-                      <Moon className="w-2.5 h-2.5" strokeWidth={1.8} />
-                    ) : (
-                      <Sun className="w-2.5 h-2.5" strokeWidth={1.8} />
-                    )}
-                  </motion.span>
+                  <span className="relative block w-full h-full">
+                    <motion.span
+                      initial={false}
+                      animate={{
+                        left: isDarkMode ? '100%' : '0%',
+                        x: isDarkMode ? '-100%' : '0%',
+                      }}
+                      transition={{ type: 'spring', stiffness: 240, damping: 28, mass: 0.9 }}
+                      style={{
+                        backgroundColor: 'var(--color-primary)',
+                        color: 'var(--color-btn-text)',
+                      }}
+                      className="absolute top-0 bottom-0 w-[18px] h-[18px] rounded-full flex items-center justify-center"
+                    >
+                      {isDarkMode ? (
+                        <Moon className="w-2.5 h-2.5" strokeWidth={1.8} />
+                      ) : (
+                        <Sun className="w-2.5 h-2.5" strokeWidth={1.8} />
+                      )}
+                    </motion.span>
+                  </span>
                 </span>
               </button>
             </div>
