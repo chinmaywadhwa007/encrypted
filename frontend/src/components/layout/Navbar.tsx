@@ -256,14 +256,52 @@ export const Navbar: React.FC = () => {
               to="/"
               onClick={() => setHoveredSlug(null)}
               style={{ color: 'var(--color-nav-text)' }}
-              className="text-[15px] tracking-[0.2em] pl-[0.2em] sm:text-[22px] sm:tracking-[0.26em] sm:pl-[0.26em] lg:text-[27px] lg:tracking-[0.28em] lg:pl-[0.28em] font-extrabold hover:opacity-80 transition-opacity select-none whitespace-nowrap"
+              className="text-[17px] tracking-[0.22em] pl-[0.22em] sm:text-[22px] sm:tracking-[0.26em] sm:pl-[0.26em] lg:text-[27px] lg:tracking-[0.28em] lg:pl-[0.28em] font-extrabold hover:opacity-80 transition-opacity select-none whitespace-nowrap"
             >
               {state.settings.logoText || 'ENCRIPTED'}
             </Link>
           </div>
 
-          {/* Right: Sliding Theme Capsule + Utility Icons */}
-          <div className="flex items-center justify-end gap-1 sm:gap-4 shrink-0">
+          {/* Right: Mobile Icon Toggle + Desktop Sliding Capsule + Utility Icons */}
+          <div className="flex items-center justify-end gap-1.5 sm:gap-4 shrink-0">
+            {/* Mobile (<640px): Minimal 18px outline Sun/Moon icon matching Search/Heart/Bag */}
+            <button
+              type="button"
+              role="switch"
+              aria-checked={isDarkMode}
+              onClick={handleToggleAppearance}
+              aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className="sm:hidden p-1.5 inline-flex items-center justify-center hover:opacity-60 transition-opacity cursor-pointer"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                {isDarkMode ? (
+                  <motion.span
+                    key="mobile-theme-sun"
+                    initial={{ opacity: 0, scale: 0.72, y: 3 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.72, y: -3 }}
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    className="inline-flex items-center justify-center"
+                  >
+                    <Sun className="w-[18px] h-[18px]" strokeWidth={1.6} />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="mobile-theme-moon"
+                    initial={{ opacity: 0, scale: 0.72, y: 3 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.72, y: -3 }}
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    className="inline-flex items-center justify-center"
+                  >
+                    <Moon className="w-[18px] h-[18px]" strokeWidth={1.6} />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </button>
+
+            {/* Tablet/Desktop (sm+): Sliding Capsule Switch */}
             <button
               type="button"
               role="switch"
@@ -277,7 +315,7 @@ export const Navbar: React.FC = () => {
                   : 'color-mix(in srgb, var(--color-primary) 9%, var(--color-surface))',
                 borderColor: 'var(--color-border)',
               }}
-              className="relative overflow-hidden w-[42px] h-[22px] sm:w-[52px] sm:h-[26px] rounded-full p-[2px] border box-border inline-flex items-center shrink-0 transition-colors duration-300 cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-2"
+              className="hidden sm:inline-flex relative overflow-hidden w-[52px] h-[26px] rounded-full p-[2px] border box-border items-center shrink-0 transition-colors duration-300 cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-2"
             >
               {/* Inner padded track guarantees thumb stays strictly inside capsule bounds */}
               <span className="relative block w-full h-full">
@@ -285,10 +323,10 @@ export const Navbar: React.FC = () => {
                 <span
                   aria-hidden="true"
                   style={{ color: 'var(--color-nav-text)' }}
-                  className="pointer-events-none absolute inset-y-0 inset-x-[3px] sm:inset-x-[4px] flex items-center justify-between opacity-45"
+                  className="pointer-events-none absolute inset-y-0 inset-x-[4px] flex items-center justify-between opacity-45"
                 >
-                  <Sun className="w-2 h-2 sm:w-2.5 sm:h-2.5" strokeWidth={1.7} />
-                  <Moon className="w-2 h-2 sm:w-2.5 sm:h-2.5" strokeWidth={1.7} />
+                  <Sun className="w-2.5 h-2.5" strokeWidth={1.7} />
+                  <Moon className="w-2.5 h-2.5" strokeWidth={1.7} />
                 </span>
 
                 {/* Gliding thumb locked to 0%..100% track span */}
@@ -307,7 +345,7 @@ export const Navbar: React.FC = () => {
                     backgroundColor: 'var(--color-primary)',
                     color: 'var(--color-btn-text)',
                   }}
-                  className="absolute top-0 bottom-0 z-10 w-[16px] h-[16px] sm:w-[20px] sm:h-[20px] rounded-full flex items-center justify-center"
+                  className="absolute top-0 bottom-0 z-10 w-[20px] h-[20px] rounded-full flex items-center justify-center"
                 >
                   <motion.span
                     key={isDarkMode ? 'thumb-moon' : 'thumb-sun'}
@@ -317,9 +355,9 @@ export const Navbar: React.FC = () => {
                     className="inline-flex items-center justify-center"
                   >
                     {isDarkMode ? (
-                      <Moon className="w-2.5 h-2.5 sm:w-3 sm:h-3" strokeWidth={1.8} />
+                      <Moon className="w-3 h-3" strokeWidth={1.8} />
                     ) : (
-                      <Sun className="w-2.5 h-2.5 sm:w-3 sm:h-3" strokeWidth={1.8} />
+                      <Sun className="w-3 h-3" strokeWidth={1.8} />
                     )}
                   </motion.span>
                 </motion.span>
@@ -332,7 +370,7 @@ export const Navbar: React.FC = () => {
               aria-label="Search collection"
               className="p-1.5 inline-flex items-center justify-center hover:opacity-60 transition-opacity cursor-pointer"
             >
-              <Search className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" strokeWidth={1.6} />
+              <Search className="w-[18px] h-[18px]" strokeWidth={1.6} />
             </button>
 
             <NavbarAccountDropdown />
@@ -343,7 +381,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={openWishlist}
               aria-label={`Wishlist (${wishlistCount})`}
-              className="relative p-1.5 hover:opacity-60 transition-opacity cursor-pointer"
+              className="relative p-1.5 inline-flex items-center justify-center hover:opacity-60 transition-opacity cursor-pointer"
             >
               <motion.span
                 key={`wish-icon-${wishlistPulseCount}`}
@@ -389,7 +427,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={openCart}
               aria-label={`Shopping bag (${cartCount})`}
-              className="relative p-1.5 hover:opacity-60 transition-opacity cursor-pointer"
+              className="relative p-1.5 inline-flex items-center justify-center hover:opacity-60 transition-opacity cursor-pointer"
             >
               <motion.span
                 key={`bag-icon-${bagPulseCount}`}
